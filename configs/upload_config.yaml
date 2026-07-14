@@ -1,0 +1,32 @@
+# upload_to_segments.py / upload_label.py 공용 설정.
+# API 키 우선순위: --api-key (CLI) > api_key (아래) > api_key_env로 지정한 환경변수.
+dataset: "SEGMENTS_DATASET"
+api_key: "SEGMENTS_API_KEY_TEXT"
+
+api_key_env: "SEGMENTS_API_KEY"
+
+data_root: "~/segments-ai/label_sample"
+sample_name: "label_sample"
+
+cameras: ["camera1", "camera2", "camera3", "camera6"]
+
+cam_layout:
+  camera1: [0, 0]
+  camera2: [0, 1]
+  camera3: [1, 0]
+  camera6: [1, 1]
+
+# 업로드할 프레임 범위. indexing.py가 하던 역할을 흡수.
+frame_index:
+  start: 3
+  end: 60
+  step: 10
+  exclude: []
+
+# true면 위 frame_index로 계산한 목록을 data_root/frames.txt 로도 저장 (선택 사항).
+export_frame_list: false
+frame_list_filename: "frames.txt"
+
+label:
+  sensor_name: "Lidar"
+  labelset: "ground-truth"
