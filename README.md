@@ -8,16 +8,31 @@
 ## Repository Structure
 
 ```text
-LiDAR-Labeling-Guide/
+segments-ai/
 ├── common/
 ├── configs/
 ├── label_sample/
 │   ├── CAMERA/
 │   │   ├── camera1/
+│   │   │   ├── 000003.jpg
+│   │   │   ├── 000013.jpg
+│   │   │   └── ...
 │   │   ├── camera2/
+│   │   │   ├── 000003.jpg
+│   │   │   ├── 000013.jpg
+│   │   │   └── ...
 │   │   ├── camera3/
+│   │   │   ├── 000003.jpg
+│   │   │   ├── 000013.jpg
+│   │   │   └── ...
 │   │   └── camera6/
+│   │       ├── 000003.jpg
+│   │       ├── 000013.jpg
+│   │       └── ...
 │   └── LiDAR/
+│       ├── 000003.pcd
+│       ├── 000013.pcd
+│       └── ...
 ├── camera_point.py
 ├── calibration.py
 ├── upload_to_segments.py
