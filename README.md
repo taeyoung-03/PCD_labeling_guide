@@ -67,7 +67,7 @@ Calibration과 Segments.ai 업로드에 필요한 설정 파일이 포함된 폴
 
 - `upload_config.yaml`  
   Segments.ai 업로드 설정 파일입니다.  
-  실습자는 해당 파일에 본인의 API Key와 업로드할 Dataset 정보를 입력한 뒤 사용합니다.  
+  사용자는 해당 파일에 본인의 API Key와 업로드할 Dataset 정보를 입력한 뒤 사용합니다.  
   GitHub에 업로드되는 파일에는 실제 API Key나 개인 계정 정보를 포함하지 않습니다.
 
 ### label_sample
