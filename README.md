@@ -11,6 +11,10 @@
 segments-ai/
 ├── common/
 ├── configs/
+│   ├── calibration_points.yaml
+│   ├── camera_intrinsic.yaml
+│   ├── camera_lidar_extrinsic.yaml
+│   └── upload_config.yaml
 ├── label_sample/
 │   ├── CAMERA/
 │   │   ├── camera1/
@@ -62,8 +66,9 @@ Calibration과 Segments.ai 업로드에 필요한 설정 파일이 포함된 폴
   Camera와 LiDAR 사이의 Extrinsic Calibration 결과를 저장하는 파일입니다.
 
 - `upload_config.yaml`  
-  Segments.ai 업로드 설정으로 본인의 API Key와 업로드할 Dataset을 입력하는 파일입니다.  
-  
+  Segments.ai 업로드 설정 파일입니다.  
+  실습자는 해당 파일에 본인의 API Key와 업로드할 Dataset 정보를 입력한 뒤 사용합니다.  
+  GitHub에 업로드되는 파일에는 실제 API Key나 개인 계정 정보를 포함하지 않습니다.
 
 ### label_sample
 
@@ -71,12 +76,12 @@ Calibration과 Segments.ai 업로드에 필요한 설정 파일이 포함된 폴
 
 - `CAMERA/`  
   카메라 이미지 파일이 저장되는 폴더입니다.  
-  `camera1`, `camera2`, `camera3`, `camera6` 폴더로 구분됩니다.
-  각 카메라 폴더마다 000003.jpg부터 000053.jpg까지 직접 수집한 2D 이미지를 포함합니다.
+  `camera1`, `camera2`, `camera3`, `camera6` 폴더로 구분됩니다.  
+  각 카메라 폴더는 `000003.jpg`부터 `000053.jpg`까지 직접 수집한 2D 이미지를 포함합니다.
 
 - `LiDAR/`  
-  라이다 포인트 클라우드 파일이 저장되는 폴더입니다.
-  000003.pcd부터 000053.pcd까지 직접 수집한 3D PCD를 포함합니다.
+  라이다 포인트 클라우드 파일이 저장되는 폴더입니다.  
+  `000003.pcd`부터 `000053.pcd`까지 직접 수집한 3D PCD 파일을 포함합니다.
 
 같은 번호의 이미지 파일과 PCD 파일은 같은 시점에 수집된 데이터입니다.
 
@@ -98,17 +103,18 @@ Camera image의 2D 좌표와 LiDAR point cloud의 3D 좌표를 이용하여 Came
 
 TXT로 변환된 라벨 데이터를 Segments.ai에 업로드하는 코드입니다.
 
-##TXT File
+## TXT File
 
-###detection.txt
+### detection_test.txt
 
-라벨링 샘플 예제 파일입니다.
-일부 라벨링 데이터를 이용해 학습한 모델을 통해 생성한 라벨 데이터 입니다.
-직접 라벨링을 진행한 것이 아니라 모델이 객체를 예측한 데이터 파일로, 라벨링 과정에서 보조 역할로 사용됩니다.
+라벨링 샘플 예제 파일입니다.  
+일부 라벨링 데이터를 이용해 학습한 모델이 생성한 라벨 데이터입니다.  
+직접 라벨링을 진행한 데이터가 아니라 모델이 객체를 예측한 데이터 파일로, 라벨링 과정에서 보조 자료로 사용됩니다.
 
 ## Notice
 
 본 저장소는 발표 자료의 이해를 돕기 위한 보조 자료입니다.  
 자세한 작업 절차와 설명은 발표 자료를 기준으로 합니다.
 
-실제 API Key, 개인 계정 정보, 비공개 데이터가 포함된 파일은 업로드하지 않습니다.
+`upload_config.yaml`은 실습자가 본인의 Segments.ai 정보를 입력하기 위한 설정 파일입니다.  
+저장소에 포함된 파일에는 실제 API Key, 개인 계정 정보, 비공개 데이터가 포함되어 있지 않습니다.
